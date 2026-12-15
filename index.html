@@ -144,7 +144,7 @@
   .traces .pulse.p2 { animation-duration: 8s; animation-delay: -3s; }
   .traces .pulse.p3 { animation-duration: 7s; animation-delay: -5s; }
   .traces .pulse.p4 { animation-duration: 9s; animation-delay: -1s; }
-  .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; padding: clamp(56px, 9vw, 112px) 0 clamp(40px, 6vw, 72px); }
+  .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; padding: clamp(48px, 8vw, 96px) 0 clamp(56px, 8vw, 104px); }
   .status { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); border: 1px solid var(--rule-2); border-radius: 999px; padding: 5px 12px 5px 10px; background: color-mix(in srgb, var(--surface) 70%, transparent); }
   .status .led { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); animation: led 2.4s ease-out infinite; }
   .hero h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.5rem, 6.2vw, 4.4rem); line-height: 1.02; letter-spacing: -0.02em; margin: 22px 0 14px; }
@@ -174,12 +174,31 @@
   .term-row { display: grid; grid-template-columns: 9.5ch 1fr; gap: 6px; }
   .caret-inline { color: var(--accent); animation: blink 1s steps(1) infinite; }
 
-  /* KPI strip */
-  .kpi-strip { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--rule); border-radius: 10px; background: color-mix(in srgb, var(--surface) 85%, transparent); margin-bottom: clamp(40px, 6vw, 72px); overflow: hidden; }
-  .kpi-strip > div { padding: 18px 20px; border-right: 1px solid var(--rule); }
-  .kpi-strip > div:last-child { border-right: 0; }
-  .kpi-strip b { display: block; font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 700; color: var(--accent); line-height: 1.1; letter-spacing: -0.01em; }
-  .kpi-strip span { display: block; font-size: 0.82rem; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+
+  /* Robot */
+  .hero-side { position: relative; }
+  .hero-side .term { position: relative; z-index: 1; }
+  .bot { position: relative; z-index: 2; display: block; width: clamp(170px, 20vw, 230px); height: auto; margin: 0 auto -26px; filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.35)); animation: hover 5s ease-in-out infinite; }
+  .bot-shell { stroke: var(--accent-line); stroke-width: 2; }
+  .bot-part { fill: var(--surface-2); stroke: var(--accent-line); stroke-width: 2; }
+  .bot-line { stroke: var(--accent-line); stroke-width: 3; stroke-linecap: round; }
+  .bot-accent { stroke: var(--accent); stroke-width: 2; stroke-linecap: round; opacity: .55; }
+  .bot-trace { fill: none; stroke: var(--accent); stroke-width: 1.5; opacity: .45; }
+  .bot-dot { fill: var(--accent); opacity: .7; }
+  .bot-led { fill: var(--ok); }
+  .bot-led-halo { fill: none; stroke: var(--ok); stroke-width: 2; opacity: 0; transform-origin: 120px 12px; animation: halo 2.4s ease-out infinite; }
+  .bot-visor { fill: #05080C; stroke: var(--accent-line); stroke-width: 2; }
+  .bot-eye { fill: var(--accent); filter: drop-shadow(0 0 6px var(--accent)); transform-box: fill-box; transform-origin: center; animation: blinkEyes 5s infinite; }
+  .bot-eyes { animation: look 7s ease-in-out infinite; }
+  .bot-scan { fill: var(--accent); opacity: .18; animation: scan 3.2s ease-in-out infinite; }
+  .bot-meter rect { fill: var(--accent); opacity: .7; transform-box: fill-box; transform-origin: bottom; animation: meter 1.2s ease-in-out infinite; }
+  .bot-meter rect:nth-child(2) { animation-delay: -.3s; } .bot-meter rect:nth-child(3) { animation-delay: -.6s; } .bot-meter rect:nth-child(4) { animation-delay: -.9s; }
+  @keyframes hover { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  @keyframes halo { 0% { opacity: .7; transform: scale(.5); } 100% { opacity: 0; transform: scale(1.4); } }
+  @keyframes look { 0%, 40%, 100% { transform: translateX(0); } 50%, 60% { transform: translateX(-10px); } 70%, 80% { transform: translateX(10px); } }
+  @keyframes blinkEyes { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+  @keyframes scan { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(110px); } }
+  @keyframes meter { 0%, 100% { transform: scaleY(.5); } 50% { transform: scaleY(1.15); } }
 
   /* ---------- Sections ---------- */
   section.block { padding: clamp(64px, 9vw, 112px) 0; border-bottom: 1px solid var(--rule); }
@@ -318,6 +337,7 @@
     .reveal { opacity: 1; transform: none; transition: none; }
     .logo .cursor, .typed .caret, .status .led, .hud .rec, .caret-inline { animation: none; }
     .traces .pulse { display: none; }
+    .bot, .bot-eye, .bot-eyes, .bot-scan, .bot-meter rect, .bot-led-halo { animation: none !important; }
     .card, .card-media img { transition: none; }
     .card:hover .card-media::after { animation: none; opacity: 0; }
   }
@@ -326,9 +346,6 @@
     .hero-grid, .about, .featured, .contact { grid-template-columns: 1fr; }
     .featured-media { border-left: 0; border-bottom: 1px solid var(--rule); order: -1; }
     .grid { grid-template-columns: 1fr 1fr; }
-    .kpi-strip { grid-template-columns: 1fr 1fr; }
-    .kpi-strip > div:nth-child(2) { border-right: 0; }
-    .kpi-strip > div:nth-child(-n+2) { border-bottom: 1px solid var(--rule); }
     .tl-card { grid-template-columns: 1fr; }
   }
   @media (max-width: 720px) {
@@ -417,7 +434,48 @@
           </div>
         </div>
 
-        <div class="term">
+        <div class="hero-side">
+          <svg class="bot" viewBox="0 0 240 190" role="img" aria-label="Robot">
+            <defs>
+              <linearGradient id="botHead" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" style="stop-color:var(--surface-2)"/><stop offset="1" style="stop-color:var(--surface)"/>
+              </linearGradient>
+              <clipPath id="visorClip"><rect x="62" y="70" width="116" height="52" rx="18"/></clipPath>
+            </defs>
+            <!-- antena -->
+            <line x1="120" y1="40" x2="120" y2="16" class="bot-line"/>
+            <circle cx="120" cy="12" r="6" class="bot-led"/>
+            <circle cx="120" cy="12" r="12" class="bot-led-halo"/>
+            <!-- orejas -->
+            <rect x="28" y="78" width="18" height="40" rx="6" class="bot-part"/>
+            <rect x="194" y="78" width="18" height="40" rx="6" class="bot-part"/>
+            <line x1="37" y1="86" x2="37" y2="110" class="bot-accent"/>
+            <line x1="203" y1="86" x2="203" y2="110" class="bot-accent"/>
+            <!-- cabeza -->
+            <rect x="44" y="40" width="152" height="112" rx="30" fill="url(#botHead)" class="bot-shell"/>
+            <path d="M70 52 H96 L102 58 H138 L144 52 H170" class="bot-trace"/>
+            <circle cx="70" cy="52" r="2.5" class="bot-dot"/><circle cx="170" cy="52" r="2.5" class="bot-dot"/>
+            <!-- visor -->
+            <rect x="62" y="70" width="116" height="52" rx="18" class="bot-visor"/>
+            <g clip-path="url(#visorClip)">
+              <g class="bot-eyes">
+                <rect x="88" y="84" width="18" height="24" rx="9" class="bot-eye"/>
+                <rect x="134" y="84" width="18" height="24" rx="9" class="bot-eye"/>
+              </g>
+              <rect x="62" y="70" width="6" height="52" class="bot-scan"/>
+            </g>
+            <!-- boca / indicador -->
+            <g class="bot-meter">
+              <rect x="100" y="132" width="6" height="8" rx="2"/><rect x="110" y="129" width="6" height="11" rx="2"/>
+              <rect x="120" y="131" width="6" height="9" rx="2"/><rect x="130" y="128" width="6" height="12" rx="2"/>
+            </g>
+            <!-- manos sobre la terminal -->
+            <rect x="58" y="160" width="40" height="22" rx="10" class="bot-part"/>
+            <rect x="142" y="160" width="40" height="22" rx="10" class="bot-part"/>
+            <line x1="68" y1="166" x2="68" y2="182" class="bot-accent"/><line x1="78" y1="166" x2="78" y2="182" class="bot-accent"/><line x1="88" y1="166" x2="88" y2="182" class="bot-accent"/>
+            <line x1="152" y1="166" x2="152" y2="182" class="bot-accent"/><line x1="162" y1="166" x2="162" y2="182" class="bot-accent"/><line x1="172" y1="166" x2="172" y2="182" class="bot-accent"/>
+          </svg>
+          <div class="term">
           <div class="term-bar"><i></i><i></i><i></i><span>~/renzo — zsh</span></div>
           <div class="term-body">
             <div><span class="p">renzo@lima</span>:<span class="c">~</span>$ <span class="s">cat <span class="es">perfil.yml</span><span class="en">profile.yml</span></span></div>
@@ -440,13 +498,7 @@
             <div><span class="p">renzo@lima</span>:<span class="c">~</span>$ <span class="caret-inline" aria-hidden="true">▍</span></div>
           </div>
         </div>
-      </div>
-
-      <div class="kpi-strip reveal">
-        <div><b>25</b><span class="es">dispositivos IoT desplegados en planta</span><span class="en">IoT devices deployed in a plant</span></div>
-        <div><b>90.3 %</b><span class="es">exactitud del modelo de roca suelta</span><span class="en">balanced accuracy, loose-rock model</span></div>
-        <div><b>65</b><span class="es">rutas de API REST en SIMBANK</span><span class="en">REST API endpoints in SIMBANK</span></div>
-        <div><b>9</b><span class="es">proyectos con resultados medidos</span><span class="en">projects with measured results</span></div>
+        </div>
       </div>
     </div>
   </div>

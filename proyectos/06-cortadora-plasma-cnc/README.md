@@ -10,9 +10,6 @@ Diseño mecatrónico de una **máquina automática de corte de tubos metálicos 
 ## Qué resuelve
 El corte manual de perfiles tubulares desperdicia material, es impreciso y expone al operario a riesgos. Las máquinas importadas cuestan varias veces más de lo que una PYME puede invertir.
 
-## Mi aporte
-Selección e integración de actuadores y desarrollo del software de control.
-
 ## Máquina completa (diseño)
 ![Modelo CAD de la máquina completa](media/cad-maquina.png)
 

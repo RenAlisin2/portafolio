@@ -10,9 +10,6 @@ Prototipo de robot que **vuela y también rueda**, pensado para entrar en zonas 
 ## Qué resuelve
 Los drones tienen poca autonomía y los robots terrestres se atascan entre escombros. Un robot híbrido combina el alcance del primero con la eficiencia del segundo.
 
-## Mi aporte
-Interfaz de teleoperación, planificación de rutas en modo terrestre y sistema de detección de personas.
-
 ## Diseño
 ![Modelo CAD con sus partes principales](media/cad-robot.png)
 

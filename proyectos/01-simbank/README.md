@@ -10,9 +10,6 @@ Equipo que concentra **10 líneas celulares en una sola caja** y las pone a disp
 ## Qué resuelve
 Operar muchas líneas a mano (enviar mensajes masivos, revisar saldos, reiniciar módulos que se cuelgan) es lento y propenso a errores. El SIMBANK lo automatiza y lo integra con otros sistemas.
 
-## Mi aporte
-Electrónica y software: diseño de la placa e integración del hardware, y desarrollo del servicio, la API y el panel.
-
 ## Cómo está hecho
 - **Hardware propio:** placa de circuito diseñada para el equipo (SIMBANK V1.0) con 10 módulos GSM, una Raspberry Pi como controlador, su fuente de alimentación y caja cerrada con ventilación.
 - **Software embebido:** un servicio que administra los 10 módulos en paralelo y expone una API REST con panel web.

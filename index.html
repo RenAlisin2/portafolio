@@ -719,6 +719,31 @@
     .card-img:hover img, .visual-panel:hover img { transform: none; }
   }
 
+  .link-btn { background: none; border: 0; border-bottom: 1px solid var(--rule); padding: 0 0 2px; font: inherit; font-size: 0.86rem; color: inherit; cursor: pointer; transition: border-color 0.15s ease, color 0.15s ease; }
+  .link-btn:hover { border-color: var(--accent); color: var(--accent); }
+  dialog.detalle { width: min(860px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 0; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper-raised); color: var(--ink); box-shadow: 0 30px 80px rgba(0,0,0,0.45); }
+  dialog.detalle::backdrop { background: rgba(10,12,14,0.72); }
+  .detalle-bar { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding: 12px 16px 12px 24px; border-bottom: 1px solid var(--rule); background: var(--paper-raised); }
+  .detalle-close { position: static; width: 36px; height: 36px; border-color: var(--rule); background: transparent; color: var(--ink); }
+  .detalle-close:hover { background: var(--accent-soft); }
+  .detalle-body { padding: clamp(20px, 4vw, 36px); }
+  .detalle-body .meta { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
+  .detalle-body h3 { font-family: var(--font-display); font-size: clamp(1.4rem, 3vw, 1.9rem); line-height: 1.2; margin: 0 0 20px; text-wrap: balance; }
+  .detalle-body h4 { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 28px 0 10px; }
+  .detalle-body p, .detalle-body li { max-width: 70ch; }
+  .detalle-body ul { padding-left: 1.2em; margin: 0; }
+  .detalle-body li { margin-bottom: 6px; }
+  .detalle-body figure { margin: 18px 0; padding: 10px; border: 1px solid var(--rule); border-radius: 4px; background: var(--frame); }
+  .detalle-body figure img { display: block; width: 100%; height: auto; }
+  .detalle-body figure img.alta { width: auto; max-width: 100%; max-height: 460px; margin: 0 auto; }
+  .detalle-body figcaption { font-family: var(--font-mono); font-size: 0.74rem; color: #5B6259; margin-top: 8px; text-align: center; }
+  .detalle-body table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+  .detalle-body th, .detalle-body td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .detalle-body th { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 400; }
+  .detalle-body td strong { color: var(--accent); }
+  .detalle-body .nota { font-size: 0.88rem; color: var(--muted); margin-top: 12px; }
+  .detalle-body video { width: 100%; border-radius: 4px; border: 1px solid var(--rule); background: #000; }
+
   /* ---------- Lightbox ---------- */
   .lightbox {
     position: fixed;
@@ -821,7 +846,7 @@
       <p class="eyebrow">Portafolio · 2026</p>
       <h1>Renzo Giancarlo Aliaga Sinche</h1>
       <p class="role">Ingeniería Mecatrónica · PUCP</p>
-      <p class="tagline">Llevo ideas hasta sistemas que funcionan: placas y firmware para ESP32 y Raspberry Pi, modelos de visión y machine learning que corren en el borde, y el software para operarlos.</p>
+      <p class="tagline">Convierto problemas reales en productos que funcionan: hardware y firmware propios, IA que corre en campo y el software para operarlos. Con ganas de emprender soluciones de automatización e IA para la industria.</p>
       <div class="cta-row">
         <a class="btn primary" href="#proyectos">Ver proyectos</a>
         <a class="btn ghost" href="assets/CV_Renzo_Aliaga.pdf" target="_blank" rel="noopener">Descargar CV</a>
@@ -832,7 +857,7 @@
       <div class="tb-head">Ficha</div>
       <div class="tb-row"><dt>Ubicación</dt><dd>Lima, Perú</dd></div>
       <div class="tb-row"><dt>Estado</dt><dd>Ingeniero junior en E2i S.A.C. · 10.º ciclo</dd></div>
-      <div class="tb-row"><dt>Distinciones</dt><dd>Quinto superior · Beca Dintilhac · 3.<sup>er</sup> puesto Data League 2026</dd></div>
+      <div class="tb-row"><dt>Distinciones</dt><dd>Quinto superior · Beca Dintilhac</dd></div>
       <div class="tb-row"><dt>Enfoque</dt><dd>Embebidos · IoT · Visión por computadora · Robótica</dd></div>
       <div class="tb-row"><dt>Stack</dt><dd>Python · C/C++ · ESP-IDF · Raspberry Pi · PyTorch · ONNX · MQTT · Docker</dd></div>
     </dl>
@@ -843,8 +868,8 @@
       <div>
         <p class="eyebrow">Sobre mí</p>
         <h2 style="font-family:var(--font-display); font-size:clamp(1.5rem,3vw,2rem); margin:10px 0 16px;">Mi perfil</h2>
-        <p>Estudiante de último ciclo de Ingeniería Mecatrónica en la PUCP (quinto superior, becado) e ingeniero junior en IoT industrial. Me gusta tomar un problema real y recorrer todo el camino: diseñar la placa, escribir el firmware, entrenar el modelo, desplegarlo en el dispositivo y construir la API o el panel con el que alguien lo va a operar.</p>
-        <p>Así llegaron a producción una flota de 25 dispositivos IoT en planta, un modelo térmico que detecta roca suelta en minería subterránea desde una tablet sin internet y un banco de 10 líneas celulares controlado por API. En paralelo desarrollo mi tesis, un carro robótico semiautónomo para siembra de precisión de maíz, y me estoy especializando en ROS y control avanzado.</p>
+        <p>Soy estudiante de último ciclo de Ingeniería Mecatrónica en la PUCP (quinto superior, becado) e ingeniero junior en IoT industrial, con mentalidad de producto: detecto un problema real, construyo la solución completa y la llevo hasta que alguien la usa. Diseño la placa, escribo el firmware, entreno el modelo, lo despliego en el dispositivo y creo la API o el panel con el que se opera.</p>
+        <p>Así puse en producción una flota de 25 dispositivos IoT en planta, un sistema térmico que detecta roca suelta en minería subterránea y un banco de 10 líneas celulares controlado por API. Quiero convertir esa capacidad en emprendimiento: crear productos de automatización e IA que resuelvan problemas concretos de la industria, la minería y el agro en el Perú. En paralelo desarrollo mi tesis, un carro robótico para siembra de precisión de maíz.</p>
       </div>
       <div class="skills">
         <div class="skill-group">
@@ -925,7 +950,6 @@
           <ul class="exp-list">
             <li><strong>Quinto superior</strong> y Beca completa R.P. Jorge Dintilhac por excelencia académica.</li>
             <li>Tesis: carro robótico semiautónomo para siembra de precisión de maíz.</li>
-            <li><strong>3.<sup>er</sup> puesto</strong> en la Data League 2026 (ciencia de datos).</li>
           </ul>
         </div>
         <div class="exp-card">
@@ -959,7 +983,7 @@
             <div class="kpi"><span class="kpi-val">50 → 83 %</span><span class="kpi-lbl">recuadros sobre roca suelta</span></div>
             <div class="kpi"><span class="kpi-val">1&nbsp;218</span><span class="kpi-lbl">capturas térmicas en el dataset</span></div>
           </div>
-          <div class="links"><a href="https://github.com/RenAlisin2/portafolio/tree/master/proyectos/02-deteccion-roca-termografia" target="_blank" rel="noopener">Ver detalle del proyecto →</a></div>
+          <div class="links"><button class="link-btn" type="button" data-detalle="roca">Ver detalle del proyecto →</button></div>
         </div>
         <div class="visual">
           <div class="visual-panels">
@@ -977,10 +1001,10 @@
           <div class="card-img photo"><img src="assets/img/p/simbank.jpg" alt="Interior del SIMBANK con la placa y los 10 módulos GSM" width="825" height="1100" loading="lazy" decoding="async"></div>
           <p class="meta">2026 · Hardware + IoT + API</p>
           <h3>SIMBANK: 10 líneas celulares por API</h3>
-          <p>Placa propia con 10 módulos GSM y una Raspberry Pi. Envía SMS, hace llamadas y consultas USSD desde cualquier sistema, y se recupera solo si un módulo se cae.</p>
+          <p>PCB propia con 10 módulos GSM controlados por una Raspberry Pi. Un servicio en Python expone SMS, llamadas y consultas USSD por API REST y panel web sobre HTTPS, y reconecta solo los módulos que se caen.</p>
           <p class="kpi-inline"><strong>65</strong> rutas de API REST · eventos en vivo por WebSocket</p>
           <div class="chip-row"><span class="chip">PCB</span><span class="chip">Raspberry Pi</span><span class="chip">Python</span></div>
-          <div class="links"><a href="https://github.com/RenAlisin2/portafolio/tree/master/proyectos/01-simbank" target="_blank" rel="noopener">Detalle y video →</a></div>
+          <div class="links"><button class="link-btn" type="button" data-detalle="simbank">Detalle y video →</button></div>
         </article>
 
         <article class="card reveal">
@@ -998,10 +1022,10 @@
           <div class="card-img"><img src="assets/img/p/robot-vuelo.jpg" alt="Robot híbrido en prueba de vuelo" width="570" height="674" loading="lazy" decoding="async"></div>
           <p class="meta">2026 · PDM · Equipo de 7</p>
           <h3>Robot híbrido aéreo-terrestre</h3>
-          <p>Vuela para sortear escombros y rueda para ahorrar batería, buscando personas tras un sismo. Mi aporte: interfaz de teleoperación, rutas en modo terrestre y detección de personas sin reconocimiento facial.</p>
+          <p>Vuela para sortear escombros y rueda para ahorrar batería, buscando personas tras un sismo. Pixhawk comandado por MAVLink con GPS/IMU, video desde ESP32-CAM con detección de personas sin reconocimiento facial y un solo actuador para transformarse.</p>
           <p class="kpi-inline">Cambio de modo en <strong>2–3 s</strong> · detección hasta <strong>30 FPS</strong></p>
-          <div class="chip-row"><span class="chip">Pixhawk</span><span class="chip">Visión</span><span class="chip">C++</span></div>
-          <div class="links"><a href="https://github.com/RenAlisin2/portafolio/tree/master/proyectos/05-robot-hibrido-aereo-terrestre" target="_blank" rel="noopener">Ver detalle →</a></div>
+          <div class="chip-row"><span class="chip">Pixhawk · MAVLink</span><span class="chip">ESP32-CAM</span><span class="chip">Fusion 360</span></div>
+          <div class="links"><button class="link-btn" type="button" data-detalle="robot">Ver detalle →</button></div>
         </article>
 
         <article class="card reveal">
@@ -1009,10 +1033,10 @@
           <div class="card-badge"><span class="badge-val">3.<sup>er</sup></span><span class="badge-lbl">puesto final · Data League 2026</span></div>
           <p class="meta">2026 · Machine learning · Finanzas</p>
           <h3>¿Quién tomará un crédito?</h3>
-          <p>Con datos reales de banca predijimos qué clientes tomarán un crédito de consumo el mes siguiente. Además del modelo, presentamos una aplicación web para que el área comercial priorice la campaña.</p>
+          <p>Con datos reales de banca predijimos qué clientes tomarán un crédito de consumo. Mezcla de LightGBM, CatBoost y XGBoost afinada con Optuna y validación temporal, servida por API a una app en React para el área comercial.</p>
           <p class="kpi-inline">AUC <strong>0.733</strong> en ranking privado · 68 mil clientes en ~5 s</p>
           <div class="chip-row"><span class="chip">LightGBM</span><span class="chip">CatBoost</span><span class="chip">React</span></div>
-          <div class="links"><a href="https://github.com/RenAlisin2/portafolio/tree/master/proyectos/04-data-league-credito" target="_blank" rel="noopener">Ver detalle →</a></div>
+          <div class="links"><button class="link-btn" type="button" data-detalle="credito">Ver detalle →</button></div>
         </article>
 
         <article class="card reveal">
@@ -1020,10 +1044,10 @@
           <div class="card-badge"><span class="badge-val">10×</span><span class="badge-lbl">menos memoria de GPU</span></div>
           <p class="meta">2026 · IA · Agentes · Proyecto personal</p>
           <h3>KHYRO, asistente de voz</h3>
-          <p>Asistente para Windows que escucha, reconoce la voz de su dueño y actúa sobre la PC con 40 acciones, cada una con nivel de riesgo y ejecución aislada. Lo uso a diario.</p>
+          <p>Asistente para Windows con Whisper en GPU, verificación de hablante ECAPA y un LLM con herramientas que ejecuta 40 acciones con nivel de riesgo, en entorno aislado. Bot de Telegram en Raspberry Pi para usarlo 24/7.</p>
           <p class="kpi-inline">WER <strong>1.9–3.8 %</strong> · <strong>122</strong> pruebas automáticas</p>
           <div class="chip-row"><span class="chip">Whisper</span><span class="chip">LLM</span><span class="chip">Raspberry Pi</span></div>
-          <div class="links"><a href="https://github.com/RenAlisin2/portafolio/tree/master/proyectos/03-khyro-asistente-voz" target="_blank" rel="noopener">Ver detalle →</a></div>
+          <div class="links"><button class="link-btn" type="button" data-detalle="khyro">Ver detalle →</button></div>
         </article>
 
         <article class="card reveal">
@@ -1031,10 +1055,10 @@
           <div class="card-img photo"><img src="assets/img/p/cnc.jpg" alt="Prototipo funcional a escala de la cortadora de tubos" width="828" height="1100" loading="lazy" decoding="async"></div>
           <p class="meta">2025 · MDM · Equipo de 5</p>
           <h3>Cortadora CNC de tubos por plasma</h3>
-          <p>Máquina accesible para talleres pequeños, validada con un prototipo a escala de 3 ejes. Mi aporte: selección e integración de actuadores y software de control.</p>
+          <p>Máquina accesible para talleres pequeños. Diseñada en Inventor con tornillo de bolas y guías lineales; prototipo a escala con Arduino, CNC Shield y GRBL moviendo 3 motores NEMA sobre perfiles V-slot.</p>
           <p class="kpi-inline">±<strong>0.23 mm</strong> de diseño · prototipo de <strong>3 ejes</strong></p>
           <div class="chip-row"><span class="chip">Inventor</span><span class="chip">Arduino · GRBL</span></div>
-          <div class="links"><a href="https://github.com/RenAlisin2/portafolio/tree/master/proyectos/06-cortadora-plasma-cnc" target="_blank" rel="noopener">Ver detalle →</a></div>
+          <div class="links"><button class="link-btn" type="button" data-detalle="cnc">Ver detalle →</button></div>
         </article>
 
         <article class="card reveal">
@@ -1042,10 +1066,10 @@
           <div class="card-img"><img src="assets/img/p/tomate.jpg" alt="Matriz de confusión del modelo de enfermedades del tomate" width="771" height="790" loading="lazy" decoding="async"></div>
           <p class="meta">2025 · Deep learning · Agro</p>
           <h3>Enfermedades en hojas de tomate</h3>
-          <p>Diagnóstico de 10 enfermedades y la hoja sana desde una foto, con una arquitectura liviana pensada para correr en un celular.</p>
+          <p>Diagnóstico de 10 enfermedades y la hoja sana desde una foto. Transfer learning con TensorFlow / Keras sobre ~35&nbsp;000 imágenes, comparando EfficientNetB0 y ResNet18 para un modelo liviano que corra en un celular.</p>
           <p class="kpi-inline"><strong>96.5 %</strong> de exactitud en 11 clases</p>
           <div class="chip-row"><span class="chip">EfficientNet</span><span class="chip">TensorFlow</span></div>
-          <div class="links"><a href="https://github.com/RenAlisin2/portafolio/tree/master/proyectos/07-deteccion-enfermedades-tomate" target="_blank" rel="noopener">Ver detalle →</a></div>
+          <div class="links"><button class="link-btn" type="button" data-detalle="tomate">Ver detalle →</button></div>
         </article>
 
         <article class="card reveal">
@@ -1077,6 +1101,190 @@
     <span>Actualizado diciembre 2026</span>
   </div>
 </footer>
+
+<dialog class="detalle" id="detalle" aria-labelledby="detalleTitulo">
+  <div class="detalle-bar">
+    <span class="eyebrow">Detalle del proyecto</span>
+    <button class="lightbox-close detalle-close" id="detalleClose" type="button" aria-label="Cerrar detalle">✕</button>
+  </div>
+  <div class="detalle-body" id="detalleBody"></div>
+</dialog>
+
+<template id="d-roca">
+  <p class="meta">2026 · Minería subterránea · Proyecto profesional</p>
+  <h3 id="detalleTitulo">Detección de roca suelta con cámara térmica</h3>
+  <figure><img src="assets/img/p/roca.jpg" alt="Imagen visible, imagen térmica y zona de roca suelta marcada" width="1100" height="584"><figcaption>Imagen visible, imagen térmica y zona de roca suelta marcada como referencia.</figcaption></figure>
+  <h4>Resumen</h4>
+  <p>Modelo de visión que ayuda al operador a identificar roca suelta en el techo y las paredes de una labor subterránea, una de las principales causas de accidentes en minería. Una cámara térmica toma la imagen y el modelo indica si hay roca suelta y dónde está, todo en una tablet de campo y sin internet.</p>
+  <h4>Qué resuelve</h4>
+  <p>Hoy la inspección depende del ojo y la experiencia del operador. La herramienta le da una segunda opinión objetiva en tiempo real.</p>
+  <h4>Resultados en un conjunto de prueba independiente</h4>
+  <table>
+    <tr><th>Indicador</th><th>Antes</th><th>Después</th></tr>
+    <tr><td>Exactitud balanceada al detectar roca suelta</td><td>82.3 %</td><td><strong>90.3 %</strong></td></tr>
+    <tr><td>Precisión al marcar "roca suelta"</td><td>89.1 %</td><td><strong>96.4 %</strong></td></tr>
+    <tr><td>Recuadros que caen sobre roca suelta</td><td>50.3 %</td><td><strong>82.6 %</strong></td></tr>
+    <tr><td>Recuadros vacíos por foto</td><td>0.96</td><td><strong>0.18</strong></td></tr>
+  </table>
+  <p class="nota">Tiempo de respuesta en la tablet: ~0.5 s por imagen. Dataset construido: 1&nbsp;218 capturas térmicas.</p>
+</template>
+
+<template id="d-simbank">
+  <p class="meta">2026 · Hardware + IoT + API</p>
+  <h3 id="detalleTitulo">SIMBANK: banco de módulos celulares con API REST</h3>
+  <figure><img src="assets/img/p/simbank.jpg" alt="Interior del SIMBANK V1.0" width="825" height="1100" class="alta"><figcaption>Interior del SIMBANK V1.0.</figcaption></figure>
+  <h4>Resumen</h4>
+  <p>Equipo que concentra 10 líneas celulares en una sola caja y las pone a disposición de cualquier sistema por la red. Desde una API o un panel web se envían y leen SMS, se hacen llamadas, se consulta saldo y se vigila el estado de cada línea, sin tocar un teléfono.</p>
+  <h4>Cómo está hecho</h4>
+  <ul>
+    <li><strong>Hardware:</strong> PCB propia (SIMBANK V1.0) con 10 módulos GSM, Raspberry Pi como controlador, fuente de alimentación y caja cerrada con ventilación.</li>
+    <li><strong>Software:</strong> servicio en Python que administra los 10 módulos en paralelo por comandos AT y expone una API REST con panel web.</li>
+    <li><strong>Operación desatendida:</strong> reconexión automática de módulos, bitácora de eventos y actualización del sistema desde el panel.</li>
+  </ul>
+  <h4>Resultados</h4>
+  <table>
+    <tr><th>Indicador</th><th>Valor</th></tr>
+    <tr><td>Líneas por equipo</td><td>10</td></tr>
+    <tr><td>Rutas de la API (v2.8.1)</td><td>65</td></tr>
+    <tr><td>Funciones</td><td>SMS individual y masivo, llamadas con colgado automático, USSD, consola AT</td></tr>
+    <tr><td>Eventos en vivo</td><td>WebSocket para SMS, llamadas y caídas</td></tr>
+    <tr><td>Seguridad</td><td>HTTPS, clave de API, sesiones con vencimiento y límite de intentos</td></tr>
+  </table>
+  <h4>Video de demostración</h4>
+  <video controls preload="none" src="proyectos/01-simbank/media/simbank-demo.mp4"></video>
+</template>
+
+<template id="d-robot">
+  <p class="meta">2026 · Proyecto de Diseño Mecatrónico · PUCP</p>
+  <h3 id="detalleTitulo">Robot híbrido aéreo-terrestre para reconocimiento post-desastre</h3>
+  <figure><img src="assets/img/p/robot-vuelo.jpg" alt="Prototipo en prueba de vuelo" width="570" height="674" class="alta"><figcaption>Prototipo en prueba de vuelo.</figcaption></figure>
+  <h4>Resumen</h4>
+  <p>Robot que vuela y también rueda, pensado para entrar en zonas afectadas por un sismo y detectar personas. Vuela para sortear escombros, se transforma y avanza por tierra para ahorrar batería, y transmite video en vivo con detección automática de personas.</p>
+  <h4>Tecnología</h4>
+  <ul>
+    <li><strong>Vuelo:</strong> controlador Pixhawk comandado por MAVLink, con GPS e IMU para estimar posición y orientación.</li>
+    <li><strong>Transformación:</strong> mecanismo propio con un solo actuador que pasa de modo aéreo a terrestre.</li>
+    <li><strong>Visión:</strong> video desde ESP32-CAM y detección de personas por visión por computadora que cuenta personas únicas sin reconocimiento facial ni biométrico.</li>
+    <li><strong>Software:</strong> interfaz de teleoperación y planificación de rutas en modo terrestre, en C++ y Python.</li>
+    <li><strong>Diseño:</strong> CAD en Fusion 360, cálculo energético, PCB, planos y pruebas de concepto.</li>
+  </ul>
+  <figure><img src="proyectos/05-robot-hibrido-aereo-terrestre/media/cad-robot.png" alt="Modelo CAD con sus partes principales" width="504" height="362"><figcaption>Modelo CAD con sus partes principales.</figcaption></figure>
+  <h4>Resultados en laboratorio</h4>
+  <table>
+    <tr><th>Indicador</th><th>Valor</th></tr>
+    <tr><td>Velocidad, modo terrestre y aéreo</td><td>~0.3 m/s en ambos</td></tr>
+    <tr><td>Peso total</td><td>&lt; 5 kg</td></tr>
+    <tr><td>Autonomía</td><td>~10 min</td></tr>
+    <tr><td>Cambio de modo aire ↔ tierra</td><td>2.2 – 3.4 s</td></tr>
+    <tr><td>Detección de personas</td><td>9.5 – 30.8 FPS, 33 – 102 ms, hasta 9 personas a la vez</td></tr>
+    <tr><td>Latencia de video</td><td>dentro del requisito de 250 ms</td></tr>
+  </table>
+  <figure><img src="proyectos/05-robot-hibrido-aereo-terrestre/media/pruebas-transformacion.png" alt="Pruebas de transformación en distintos suelos" width="1600" height="434"><figcaption>Pruebas de transformación en distintos suelos.</figcaption></figure>
+  <figure><img src="proyectos/05-robot-hibrido-aereo-terrestre/media/deteccion-personas.png" alt="Detección de personas en tiempo real" width="1664" height="1060"><figcaption>Detección de personas en tiempo real.</figcaption></figure>
+  <figure><img src="proyectos/05-robot-hibrido-aereo-terrestre/media/interfaz.png" alt="Interfaz de teleoperación" width="877" height="492"><figcaption>Interfaz de teleoperación.</figcaption></figure>
+</template>
+
+<template id="d-credito">
+  <p class="meta">2026 · Competencia de ciencia de datos · Equipo DataTech</p>
+  <h3 id="detalleTitulo">Data League 2026: ¿quién tomará un crédito de consumo?</h3>
+  <h4>Resumen</h4>
+  <p>Reto de machine learning con datos reales de banca: predecir qué clientes tomarán un crédito de consumo el mes siguiente para enfocar las campañas comerciales. Quedamos en el top 10 de la fase en línea y en el <strong>3.<sup>er</sup> lugar</strong> de la final presencial, donde presentamos una aplicación funcional para el área comercial.</p>
+  <h4>Tecnología</h4>
+  <ul>
+    <li><strong>Datos:</strong> ~272&nbsp;000 registros en 4 cortes mensuales, procesados con pandas; ~68&nbsp;000 clientes a predecir.</li>
+    <li><strong>Validación temporal:</strong> entrenar con meses pasados y validar con el siguiente, como en producción.</li>
+    <li><strong>Calidad de datos:</strong> detección y corrección de un mes con tasa anómala (28 % frente al 19 % habitual).</li>
+    <li><strong>Variables de negocio:</strong> crecimiento de deuda, uso de tarjeta frente al ingreso, deuda en otras entidades e historia del cliente.</li>
+    <li><strong>Modelo:</strong> mezcla de LightGBM, CatBoost y XGBoost afinados con Optuna y promediada con 10 semillas.</li>
+    <li><strong>Producto:</strong> API REST de predicción y aplicación web en React / Vite.</li>
+  </ul>
+  <h4>Resultados</h4>
+  <table>
+    <tr><th>Indicador</th><th>Valor</th></tr>
+    <tr><td>AUC en el ranking privado</td><td><strong>0.7326</strong></td></tr>
+    <tr><td>AUC en validación frente a AUC público</td><td>0.726 frente a 0.728: validación confiable</td></tr>
+    <tr><td>Clientes que toman crédito dentro del 20 % con mayor puntaje</td><td>41 %</td></tr>
+  </table>
+  <h4>Del modelo al producto</h4>
+  <ul>
+    <li><strong>Campaña:</strong> clientes ordenados por probabilidad, con las razones en lenguaje simple.</li>
+    <li><strong>Resumen gerencial:</strong> margen y ganancia esperada de la campaña, con simulador.</li>
+    <li><strong>Seguimiento:</strong> contactos por WhatsApp y correo; la respuesta del cliente ajusta su probabilidad.</li>
+    <li>Puntúa la cartera completa de 68 mil clientes en unos 5 segundos.</li>
+  </ul>
+</template>
+
+<template id="d-khyro">
+  <p class="meta">2026 · IA · Agentes · Proyecto personal</p>
+  <h3 id="detalleTitulo">KHYRO: asistente personal de voz con agentes</h3>
+  <h4>Resumen</h4>
+  <p>Asistente de voz para Windows que escucha, entiende y actúa sobre la PC: abre programas, maneja ventanas, redacta documentos y correos, busca en la web y recuerda el contexto entre sesiones. Funciona a diario como herramienta real de trabajo.</p>
+  <h4>Tecnología</h4>
+  <ul>
+    <li><strong>Oír:</strong> palabra de activación y transcripción en cascada: servicio en la nube y, si falla, Whisper local en GPU.</li>
+    <li><strong>Reconocer:</strong> verificación de hablante con ECAPA exportado a ONNX; solo el dueño puede dar órdenes.</li>
+    <li><strong>Actuar:</strong> LLM con herramientas sobre un registro cerrado de 40 acciones, cada una con nivel de riesgo y una guardia antes de ejecutarse; control de Windows con UI Automation.</li>
+    <li><strong>Agentes:</strong> especialistas que ejecutan código en un entorno aislado, sin red ni acceso a archivos.</li>
+    <li><strong>Hablar y mostrar:</strong> voz con edge-tts e interfaz en OpenGL.</li>
+    <li><strong>Siempre encendido:</strong> bot de Telegram en una Raspberry Pi; memoria en una bóveda local de Obsidian con respaldo automático.</li>
+  </ul>
+  <h4>Resultados medidos</h4>
+  <table>
+    <tr><th>Indicador</th><th>Valor</th></tr>
+    <tr><td>Error de transcripción (WER) en audio limpio</td><td>1.9 % – 3.8 % según el motor</td></tr>
+    <tr><td>Latencia de transcripción</td><td>~0.4 – 0.6 s por frase</td></tr>
+    <tr><td>Memoria de GPU del asistente</td><td>de 4&nbsp;051 MB a <strong>385 MB</strong></td></tr>
+    <tr><td>Acciones disponibles</td><td>40, cada una con nivel de riesgo</td></tr>
+    <tr><td>Pruebas automáticas</td><td>122/122 antes de cada cambio</td></tr>
+  </table>
+</template>
+
+<template id="d-cnc">
+  <p class="meta">2025 · Metodología de Diseño Mecatrónico · PUCP</p>
+  <h3 id="detalleTitulo">Cortadora CNC de tubos por plasma: diseño y prototipo</h3>
+  <figure><img src="assets/img/p/cnc.jpg" alt="Prototipo funcional a escala" width="828" height="1100" class="alta"><figcaption>Prototipo funcional a escala.</figcaption></figure>
+  <h4>Resumen</h4>
+  <p>Diseño de una máquina automática de corte de tubos metálicos por plasma, accesible para talleres y pequeñas empresas metalmecánicas que hoy cortan a mano. El diseño se validó con un prototipo funcional a escala.</p>
+  <h4>Máquina completa</h4>
+  <figure><img src="proyectos/06-cortadora-plasma-cnc/media/cad-maquina.png" alt="Modelo CAD de la máquina completa" width="967" height="727"><figcaption>Modelo CAD en Autodesk Inventor.</figcaption></figure>
+  <table>
+    <tr><th>Indicador</th><th>Valor</th></tr>
+    <tr><td>Error de posicionamiento teórico</td><td>±0.23 mm (ISO 9013: ±0.25 mm)</td></tr>
+    <tr><td>Juego mecánico (backlash)</td><td>0.12 mm</td></tr>
+    <tr><td>Factor de seguridad estructural promedio</td><td>1.95 (mínimo: 1.9)</td></tr>
+    <tr><td>Espesor de tubo</td><td>10 – 15 mm</td></tr>
+    <tr><td>Transmisión</td><td>tornillo de bolas, guías lineales y motores paso a paso NEMA</td></tr>
+  </table>
+  <h4>Prototipo a escala</h4>
+  <ul>
+    <li><strong>Control:</strong> Arduino Uno con CNC Shield y firmware GRBL, que mueve 3 motores paso a paso NEMA.</li>
+    <li><strong>Ejes:</strong> avance del carro que lleva el tubo (X), rotación del tubo en un chuck por faja y poleas, y altura del cabezal (Z).</li>
+    <li><strong>Estructura:</strong> perfiles V-slot y piezas impresas en PLA; 560 × 180 × 340 mm.</li>
+    <li><strong>Demostración:</strong> un plumón ocupa el lugar de la antorcha y traza la trayectoria de corte coordinando los 3 ejes.</li>
+  </ul>
+  <figure><img src="proyectos/06-cortadora-plasma-cnc/media/interfaz.png" alt="Interfaz de operación" width="797" height="397"><figcaption>Interfaz de operación.</figcaption></figure>
+</template>
+
+<template id="d-tomate">
+  <p class="meta">2025 · Proyecto de investigación · PUCP</p>
+  <h3 id="detalleTitulo">Detección de enfermedades en hojas de tomate</h3>
+  <h4>Resumen</h4>
+  <p>Modelo que identifica 10 enfermedades del tomate y la hoja sana a partir de una foto, para un diagnóstico temprano en campo. Las enfermedades foliares pueden reducir la cosecha hasta en un 80 %.</p>
+  <h4>Tecnología</h4>
+  <ul>
+    <li>Dataset público de ~35&nbsp;000 imágenes en 11 clases, preprocesado con OpenCV.</li>
+    <li>Transfer learning desde ImageNet con TensorFlow / Keras: primero se entrena el clasificador y luego se ajustan las últimas capas.</li>
+    <li>Comparación de EfficientNetB0 y ResNet18 para balancear precisión y costo de cómputo.</li>
+  </ul>
+  <figure><img src="proyectos/07-deteccion-enfermedades-tomate/media/preprocesamiento.png" alt="Preprocesamiento de las hojas" width="668" height="520"><figcaption>Preprocesamiento de las hojas.</figcaption></figure>
+  <table>
+    <tr><th>Modelo</th><th>Exactitud en validación</th></tr>
+    <tr><td>EfficientNetB0</td><td><strong>96.5 %</strong></td></tr>
+    <tr><td>ResNet18</td><td>93.7 %</td></tr>
+  </table>
+  <figure><img src="proyectos/07-deteccion-enfermedades-tomate/media/curvas-entrenamiento.png" alt="Curvas de entrenamiento" width="1136" height="449"><figcaption>Curvas de entrenamiento.</figcaption></figure>
+  <figure><img src="assets/img/p/tomate.jpg" alt="Matriz de confusión por clase" width="771" height="790" class="alta"><figcaption>Matriz de confusión por clase.</figcaption></figure>
+</template>
 
 <div class="lightbox" id="lightbox" aria-hidden="true">
   <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Cerrar imagen">✕</button>
@@ -1195,6 +1403,36 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && lightbox.classList.contains('is-open')) close();
     });
+  })();
+
+  // Detalle de cada proyecto en un modal dentro de la misma página
+  (function () {
+    var dlg = document.getElementById('detalle');
+    var body = document.getElementById('detalleBody');
+    if (!dlg || !body || typeof dlg.showModal !== 'function') return;
+    var opener = null;
+    function abrir(id, btn) {
+      var tpl = document.getElementById('d-' + id);
+      if (!tpl) return;
+      body.innerHTML = '';
+      body.appendChild(tpl.content.cloneNode(true));
+      opener = btn;
+      dlg.showModal();
+      dlg.scrollTop = 0;
+      try { history.replaceState(null, '', '#' + id); } catch (e) {}
+    }
+    document.querySelectorAll('[data-detalle]').forEach(function (btn) {
+      btn.addEventListener('click', function () { abrir(btn.getAttribute('data-detalle'), btn); });
+    });
+    document.getElementById('detalleClose').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', function () {
+      var v = body.querySelector('video'); if (v) v.pause();
+      try { history.replaceState(null, '', location.pathname); } catch (e) {}
+      if (opener) opener.focus();
+    });
+    var h = location.hash.slice(1);
+    if (h && document.getElementById('d-' + h)) abrir(h, null);
   })();
 </script>
 </body>

@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Renzo Aliaga — Portafolio">
 <meta property="og:description" content="Robótica, sistemas embebidos e inteligencia artificial aplicada. Proyectos de Ingeniería Mecatrónica, PUCP.">
-<meta property="og:image" content="assets/img/PDM.png">
+<meta property="og:image" content="assets/img/p/roca.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Renzo Aliaga — Portafolio">
 <meta name="twitter:description" content="Robótica, sistemas embebidos e inteligencia artificial aplicada.">
@@ -237,7 +237,7 @@
   /* ---------- Hero ---------- */
   .hero {
     position: relative;
-    padding: clamp(48px, 8vw, 96px) 0 clamp(40px, 6vw, 72px);
+    padding: clamp(48px, 8vw, 96px) clamp(24px, 5vw, 64px) clamp(40px, 6vw, 72px);
     display: grid;
     grid-template-columns: 1.3fr 1fr;
     gap: clamp(32px, 5vw, 64px);
@@ -429,6 +429,24 @@
     margin: 0 0 12px;
   }
   .exp-card p.exp-desc { font-size: 0.95rem; color: var(--ink); margin: 0; }
+  .exp-list { margin: 0; padding-left: 1.1em; font-size: 0.93rem; }
+  .exp-list li { margin: 0 0 6px; }
+  .exp-list li:last-child { margin-bottom: 0; }
+
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 18px; }
+  .kpi { border: 1px solid var(--rule); border-radius: 4px; padding: 10px 12px; background: var(--paper); }
+  .kpi-val { display: block; font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; color: var(--accent); line-height: 1.2; }
+  .kpi-lbl { display: block; font-size: 0.78rem; color: var(--muted); line-height: 1.35; margin-top: 2px; }
+  .card p.kpi-inline { flex-grow: 0; font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink); border-left: 2px solid var(--accent); padding-left: 10px; margin: 0 0 14px; }
+  .card p.kpi-inline strong { color: var(--accent); }
+  .card-badge { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; aspect-ratio: 6 / 5; border: 1px solid var(--rule); border-radius: 4px; margin-bottom: 14px; padding: 22px; background: repeating-linear-gradient(135deg, var(--accent-soft) 0 1px, transparent 1px 12px), var(--frame); }
+  .badge-val { font-family: var(--font-display); font-weight: 700; font-size: clamp(3rem, 7vw, 4.4rem); line-height: 1; color: var(--accent); }
+  .badge-lbl { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-top: 10px; }
+  .card .links { margin-top: 14px; }
+  .featured .visual { align-self: center; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .card-badge { background: repeating-linear-gradient(135deg, var(--accent-soft) 0 1px, transparent 1px 12px), var(--paper-raised); } }
+  :root[data-theme="dark"] .card-badge { background: repeating-linear-gradient(135deg, var(--accent-soft) 0 1px, transparent 1px 12px), var(--paper-raised); }
+  @media (max-width: 560px) { .kpis { grid-template-columns: 1fr; } }
 
   /* ---------- Featured project ---------- */
   .featured {
@@ -803,18 +821,20 @@
       <p class="eyebrow">Portafolio · 2026</p>
       <h1>Renzo Giancarlo Aliaga Sinche</h1>
       <p class="role">Ingeniería Mecatrónica · PUCP</p>
-      <p class="tagline">Enfocado en el desarrollo de modelos de inteligencia artificial, programación de microcontroladores y construcción de sistemas robóticos.</p>
+      <p class="tagline">Llevo ideas hasta sistemas que funcionan: placas y firmware para ESP32 y Raspberry Pi, modelos de visión y machine learning que corren en el borde, y el software para operarlos.</p>
       <div class="cta-row">
         <a class="btn primary" href="#proyectos">Ver proyectos</a>
+        <a class="btn ghost" href="assets/CV_Renzo_Aliaga.pdf" target="_blank" rel="noopener">Descargar CV</a>
         <a class="btn ghost" href="mailto:a20214991@pucp.edu.pe">Contactarme</a>
       </div>
     </div>
     <dl class="titleblock">
       <div class="tb-head">Ficha</div>
       <div class="tb-row"><dt>Ubicación</dt><dd>Lima, Perú</dd></div>
-      <div class="tb-row"><dt>Enfoque</dt><dd>Software / Hardware / Control</dd></div>
-      <div class="tb-row"><dt>Stack</dt><dd>Python · C++ · C · Linux · ESP32 · Raspberry Pi</dd></div>
-      <div class="tb-row"><dt>Estado</dt><dd>Ingeniero junior en E2i S.A.C.</dd></div>
+      <div class="tb-row"><dt>Estado</dt><dd>Ingeniero junior en E2i S.A.C. · 10.º ciclo</dd></div>
+      <div class="tb-row"><dt>Distinciones</dt><dd>Quinto superior · Beca Dintilhac · 3.<sup>er</sup> puesto Data League 2026</dd></div>
+      <div class="tb-row"><dt>Enfoque</dt><dd>Embebidos · IoT · Visión por computadora · Robótica</dd></div>
+      <div class="tb-row"><dt>Stack</dt><dd>Python · C/C++ · ESP-IDF · Raspberry Pi · PyTorch · ONNX · MQTT · Docker</dd></div>
     </dl>
   </div>
 
@@ -823,45 +843,49 @@
       <div>
         <p class="eyebrow">Sobre mí</p>
         <h2 style="font-family:var(--font-display); font-size:clamp(1.5rem,3vw,2rem); margin:10px 0 16px;">Mi perfil</h2>
-        <p>Me enfoco en automatización, robótica y sistemas inteligentes. He combinado programación, electrónica y diseño de sistemas en proyectos como un robot híbrido volador, un prototipo de máquina cortadora de tubos por plasma, un modelo de IA para detectar enfermedades en tomate, mi tesis: un carro robótico agrícola semiautónomo para siembra de precisión de maíz y un dispositivo con transmisión de datos a la nube vía MQTT en ESP32.</p>
-        <p>Actualmente me estoy especializando en ROS, control avanzado y simulación de sistemas con deep learning.</p>
+        <p>Estudiante de último ciclo de Ingeniería Mecatrónica en la PUCP (quinto superior, becado) e ingeniero junior en IoT industrial. Me gusta tomar un problema real y recorrer todo el camino: diseñar la placa, escribir el firmware, entrenar el modelo, desplegarlo en el dispositivo y construir la API o el panel con el que alguien lo va a operar.</p>
+        <p>Así llegaron a producción una flota de 25 dispositivos IoT en planta, un modelo térmico que detecta roca suelta en minería subterránea desde una tablet sin internet y un banco de 10 líneas celulares controlado por API. En paralelo desarrollo mi tesis, un carro robótico semiautónomo para siembra de precisión de maíz, y me estoy especializando en ROS y control avanzado.</p>
       </div>
       <div class="skills">
         <div class="skill-group">
           <h3>Lenguajes</h3>
           <div class="chip-row">
             <span class="chip">Python</span>
-            <span class="chip">C++</span>
-            <span class="chip">C</span>
+            <span class="chip">C / C++</span>
             <span class="chip">JavaScript</span>
             <span class="chip">SQL</span>
           </div>
         </div>
         <div class="skill-group">
-          <h3>Hardware &amp; embebidos</h3>
+          <h3>Embebidos &amp; IoT</h3>
           <div class="chip-row">
-            <span class="chip">ESP32 · ESP-IDF</span>
-            <span class="chip">Arduino</span>
+            <span class="chip">ESP32 · ESP-IDF · OTA</span>
             <span class="chip">Raspberry Pi</span>
-            <span class="chip">MQTT</span>
+            <span class="chip">MQTT · Node-RED</span>
+            <span class="chip">AWS IoT Core</span>
+            <span class="chip">Grafana</span>
+            <span class="chip">Docker</span>
           </div>
         </div>
         <div class="skill-group">
-          <h3>IA &amp; robótica</h3>
+          <h3>IA &amp; datos</h3>
           <div class="chip-row">
-            <span class="chip">Machine learning</span>
-            <span class="chip">Visión por computadora</span>
-            <span class="chip">Deep learning</span>
+            <span class="chip">PyTorch</span>
+            <span class="chip">TensorFlow / Keras</span>
+            <span class="chip">OpenCV</span>
+            <span class="chip">ONNX Runtime</span>
+            <span class="chip">LightGBM · XGBoost</span>
+            <span class="chip">LLMs con herramientas</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Diseño &amp; robótica</h3>
+          <div class="chip-row">
+            <span class="chip">Altium · PCB</span>
+            <span class="chip">Inventor · Fusion 360</span>
+            <span class="chip">Pixhawk · MAVLink</span>
+            <span class="chip">PLC Siemens</span>
             <span class="chip chip-muted">ROS · en desarrollo</span>
-          </div>
-        </div>
-        <div class="skill-group">
-          <h3>Herramientas</h3>
-          <div class="chip-row">
-            <span class="chip">Git</span>
-            <span class="chip">Linux</span>
-            <span class="chip">React</span>
-            <span class="chip">Modelado 3D</span>
           </div>
         </div>
       </div>
@@ -876,16 +900,42 @@
       </div>
       <div class="exp-grid">
         <div class="exp-card">
-          <p class="exp-tag">Actualidad</p>
-          <h3>Ingeniero junior</h3>
+          <p class="exp-tag">Mar 2026 – Actualidad</p>
+          <h3>Ingeniero junior · Área de Proyectos</h3>
           <p class="exp-org">E2i S.A.C.</p>
-          <p class="exp-desc">Aplicando mecatrónica, automatización y sistemas embebidos a proyectos de ingeniería.</p>
+          <ul class="exp-list">
+            <li>Firmware en C/C++ (ESP-IDF) del dispositivo IoT “Yupay” para ESP32, con actualizaciones remotas OTA.</li>
+            <li>Plataforma de monitoreo edge-to-cloud con MQTT, Node-RED, AWS IoT Core, Grafana y Docker.</li>
+            <li>Despliegue de <strong>25 dispositivos</strong> en planta industrial, unificando las tramas seriales de distintos modelos de balanzas.</li>
+          </ul>
         </div>
         <div class="exp-card">
-          <p class="exp-tag">Formación</p>
-          <h3>Ingeniería Mecatrónica</h3>
+          <p class="exp-tag">Oct 2025 – Dic 2025</p>
+          <h3>Practicante de soporte técnico</h3>
+          <p class="exp-org">Hikvision Perú S.A.C.</p>
+          <ul class="exp-list">
+            <li>Puesta en marcha de equipos de videovigilancia avanzada y cámaras térmicas.</li>
+            <li>Automatización de la gestión de RMA (devoluciones y garantías) con un sistema y base de datos propios.</li>
+          </ul>
+        </div>
+        <div class="exp-card">
+          <p class="exp-tag">2021 – Presente</p>
+          <h3>Ingeniería Mecatrónica · 10.º ciclo</h3>
           <p class="exp-org">Pontificia Universidad Católica del Perú (PUCP)</p>
-          <p class="exp-desc">Base en control, diseño mecánico, electrónica y programación aplicada a sistemas robóticos.</p>
+          <ul class="exp-list">
+            <li><strong>Quinto superior</strong> y Beca completa R.P. Jorge Dintilhac por excelencia académica.</li>
+            <li>Tesis: carro robótico semiautónomo para siembra de precisión de maíz.</li>
+            <li><strong>3.<sup>er</sup> puesto</strong> en la Data League 2026 (ciencia de datos).</li>
+          </ul>
+        </div>
+        <div class="exp-card">
+          <p class="exp-tag">Grupos de investigación</p>
+          <h3>Robótica y aeroespacial</h3>
+          <p class="exp-org">PUCP</p>
+          <ul class="exp-list">
+            <li><strong>GRP</strong> (ene 2024 – presente): robots de interacción humano-robot y prototipos autónomos.</li>
+            <li><strong>GIA</strong> (ago 2025 – presente): sección de cohetería experimental, aviónica.</li>
+          </ul>
         </div>
       </div>
     </div>
@@ -895,30 +945,27 @@
     <div class="wrap">
       <div class="heading reveal">
         <h2>Proyectos seleccionados</h2>
-        <p class="eyebrow">4 proyectos</p>
+        <p class="eyebrow">9 proyectos · con resultados medidos</p>
       </div>
 
       <div class="featured reveal">
         <span class="crop tl"></span><span class="crop br"></span>
         <div>
-          <p class="meta">2026 · PDM</p>
-          <h3>Robot híbrido volador</h3>
-          <p class="desc">Proyecto del curso de PDM: un dron con modo aéreo y terrestre, enfocado en la detección de personas en zonas post-desastre mediante reconocimiento por IA.</p>
-          <div class="chip-row" style="margin-bottom:18px;">
-            <span class="chip">Interfaz</span>
-            <span class="chip">Path planning terrestre</span>
-            <span class="chip">Detección de personas</span>
+          <p class="meta">2026 · Minería subterránea · Proyecto profesional</p>
+          <h3>Detección de roca suelta con cámara térmica</h3>
+          <p class="desc">La roca suelta en techos y paredes es una de las principales causas de accidentes en minería. Desarrollé un modelo de visión que indica si hay roca suelta y marca dónde está, funcionando sin internet en una tablet de campo en unos 0.5 s por imagen.</p>
+          <div class="kpis">
+            <div class="kpi"><span class="kpi-val">82 → 90 %</span><span class="kpi-lbl">exactitud balanceada</span></div>
+            <div class="kpi"><span class="kpi-val">50 → 83 %</span><span class="kpi-lbl">recuadros sobre roca suelta</span></div>
+            <div class="kpi"><span class="kpi-val">1&nbsp;218</span><span class="kpi-lbl">capturas térmicas en el dataset</span></div>
           </div>
+          <div class="links"><a href="https://github.com/RenAlisin2/portafolio/tree/master/proyectos/02-deteccion-roca-termografia" target="_blank" rel="noopener">Ver detalle del proyecto →</a></div>
         </div>
         <div class="visual">
           <div class="visual-panels">
             <figure class="visual-panel">
-              <img src="assets/img/PDM.png" alt="Modelo del robot híbrido volador, modo aéreo y modo terrestre" width="972" height="538" loading="lazy" decoding="async">
-              <figcaption>Modelo</figcaption>
-            </figure>
-            <figure class="visual-panel">
-              <img src="assets/img/PDM%20INTERFAZ.png" alt="Interfaz de control y detección de personas" width="1188" height="581" loading="lazy" decoding="async">
-              <figcaption>Interfaz</figcaption>
+              <img src="assets/img/p/roca.jpg" alt="Imagen visible, imagen térmica y zona de roca suelta marcada" width="1100" height="584" loading="lazy" decoding="async">
+              <figcaption>Visible · térmica · zona marcada</figcaption>
             </figure>
           </div>
         </div>
@@ -927,36 +974,87 @@
       <div class="grid">
         <article class="card reveal">
           <span class="crop mini tl"></span><span class="crop mini br"></span>
-          <div class="card-img"><img src="assets/img/MDM.png" alt="Prototipo de máquina cortadora de tubos plasma" width="473" height="432" loading="lazy" decoding="async"></div>
-          <p class="meta">2025 · MDM</p>
-          <h3>Prototipo de máquina cortadora de tubos por plasma</h3>
-          <p>Se desarrolló un prototipo de máquina cortadora de tubos por plasma, con software adaptable en Arduino.</p>
-          <div class="chip-row">
-            <span class="chip">Selección e integración de actuadores</span>
-            <span class="chip">Arduino</span>
-          </div>
+          <div class="card-img photo"><img src="assets/img/p/simbank.jpg" alt="Interior del SIMBANK con la placa y los 10 módulos GSM" width="825" height="1100" loading="lazy" decoding="async"></div>
+          <p class="meta">2026 · Hardware + IoT + API</p>
+          <h3>SIMBANK: 10 líneas celulares por API</h3>
+          <p>Placa propia con 10 módulos GSM y una Raspberry Pi. Envía SMS, hace llamadas y consultas USSD desde cualquier sistema, y se recupera solo si un módulo se cae.</p>
+          <p class="kpi-inline"><strong>65</strong> rutas de API REST · eventos en vivo por WebSocket</p>
+          <div class="chip-row"><span class="chip">PCB</span><span class="chip">Raspberry Pi</span><span class="chip">Python</span></div>
+          <div class="links"><a href="https://github.com/RenAlisin2/portafolio/tree/master/proyectos/01-simbank" target="_blank" rel="noopener">Detalle y video →</a></div>
         </article>
-        <article class="card reveal">
-          <span class="crop mini tl"></span><span class="crop mini br"></span>
-          <div class="card-img"><img src="assets/img/TESIS.png" alt="Carro robótico semiautónomo para siembra de precisión de maíz" width="594" height="441" loading="lazy" decoding="async"></div>
-          <p class="meta">2026 · Tesis</p>
-          <h3>Carro robótico semiautónomo para siembra de precisión de maíz</h3>
-          <p>Diseño de un carro robótico semiautónomo para siembra de precisión de maíz, con una Raspberry Pi y un modelo de IA on-premise para medir el valor nutricional del suelo. Incluye un mecanismo diferencial y contempla integrar algoritmos de planeamiento de ruta como A*.</p>
-          <div class="chip-row">
-            <span class="chip">Python</span>
-            <span class="chip">Modelado 3D</span>
-          </div>
-        </article>
+
         <article class="card reveal">
           <span class="crop mini tl"></span><span class="crop mini br"></span>
           <div class="card-img photo"><img src="assets/img/ESP32.jpeg" alt="Dispositivo ESP32 instalado en una balanza industrial" width="960" height="1280" loading="lazy" decoding="async"></div>
-          <p class="meta">2026</p>
-          <h3>Dispositivo de transmisión de datos hacia la nube para balanzas</h3>
-          <p>Se usó un microcontrolador ESP32 para transmitir datos a la nube, con carcasa impresa en PLA. Encargado de las etapas finales de diseño y programación con ESP-IDF.</p>
-          <div class="chip-row">
-            <span class="chip">ESP32</span>
-            <span class="chip">Programación</span>
-          </div>
+          <p class="meta">2026 · E2i S.A.C. · IoT industrial</p>
+          <h3>Telemetría de balanzas a la nube</h3>
+          <p>Dispositivo ESP32 con carcasa impresa que lee la trama serial de la balanza y la publica por MQTT hacia AWS IoT Core, con paneles en Grafana y actualizaciones remotas OTA.</p>
+          <p class="kpi-inline"><strong>25</strong> dispositivos desplegados en planta</p>
+          <div class="chip-row"><span class="chip">ESP-IDF</span><span class="chip">MQTT</span><span class="chip">AWS IoT</span></div>
+        </article>
+
+        <article class="card reveal">
+          <span class="crop mini tl"></span><span class="crop mini br"></span>
+          <div class="card-img"><img src="assets/img/p/robot-vuelo.jpg" alt="Robot híbrido en prueba de vuelo" width="570" height="674" loading="lazy" decoding="async"></div>
+          <p class="meta">2026 · PDM · Equipo de 7</p>
+          <h3>Robot híbrido aéreo-terrestre</h3>
+          <p>Vuela para sortear escombros y rueda para ahorrar batería, buscando personas tras un sismo. Mi aporte: interfaz de teleoperación, rutas en modo terrestre y detección de personas sin reconocimiento facial.</p>
+          <p class="kpi-inline">Cambio de modo en <strong>2–3 s</strong> · detección hasta <strong>30 FPS</strong></p>
+          <div class="chip-row"><span class="chip">Pixhawk</span><span class="chip">Visión</span><span class="chip">C++</span></div>
+          <div class="links"><a href="https://github.com/RenAlisin2/portafolio/tree/master/proyectos/05-robot-hibrido-aereo-terrestre" target="_blank" rel="noopener">Ver detalle →</a></div>
+        </article>
+
+        <article class="card reveal">
+          <span class="crop mini tl"></span><span class="crop mini br"></span>
+          <div class="card-badge"><span class="badge-val">3.<sup>er</sup></span><span class="badge-lbl">puesto final · Data League 2026</span></div>
+          <p class="meta">2026 · Machine learning · Finanzas</p>
+          <h3>¿Quién tomará un crédito?</h3>
+          <p>Con datos reales de banca predijimos qué clientes tomarán un crédito de consumo el mes siguiente. Además del modelo, presentamos una aplicación web para que el área comercial priorice la campaña.</p>
+          <p class="kpi-inline">AUC <strong>0.733</strong> en ranking privado · 68 mil clientes en ~5 s</p>
+          <div class="chip-row"><span class="chip">LightGBM</span><span class="chip">CatBoost</span><span class="chip">React</span></div>
+          <div class="links"><a href="https://github.com/RenAlisin2/portafolio/tree/master/proyectos/04-data-league-credito" target="_blank" rel="noopener">Ver detalle →</a></div>
+        </article>
+
+        <article class="card reveal">
+          <span class="crop mini tl"></span><span class="crop mini br"></span>
+          <div class="card-badge"><span class="badge-val">10×</span><span class="badge-lbl">menos memoria de GPU</span></div>
+          <p class="meta">2026 · IA · Agentes · Proyecto personal</p>
+          <h3>KHYRO, asistente de voz</h3>
+          <p>Asistente para Windows que escucha, reconoce la voz de su dueño y actúa sobre la PC con 40 acciones, cada una con nivel de riesgo y ejecución aislada. Lo uso a diario.</p>
+          <p class="kpi-inline">WER <strong>1.9–3.8 %</strong> · <strong>122</strong> pruebas automáticas</p>
+          <div class="chip-row"><span class="chip">Whisper</span><span class="chip">LLM</span><span class="chip">Raspberry Pi</span></div>
+          <div class="links"><a href="https://github.com/RenAlisin2/portafolio/tree/master/proyectos/03-khyro-asistente-voz" target="_blank" rel="noopener">Ver detalle →</a></div>
+        </article>
+
+        <article class="card reveal">
+          <span class="crop mini tl"></span><span class="crop mini br"></span>
+          <div class="card-img photo"><img src="assets/img/p/cnc.jpg" alt="Prototipo funcional a escala de la cortadora de tubos" width="828" height="1100" loading="lazy" decoding="async"></div>
+          <p class="meta">2025 · MDM · Equipo de 5</p>
+          <h3>Cortadora CNC de tubos por plasma</h3>
+          <p>Máquina accesible para talleres pequeños, validada con un prototipo a escala de 3 ejes. Mi aporte: selección e integración de actuadores y software de control.</p>
+          <p class="kpi-inline">±<strong>0.23 mm</strong> de diseño · prototipo de <strong>3 ejes</strong></p>
+          <div class="chip-row"><span class="chip">Inventor</span><span class="chip">Arduino · GRBL</span></div>
+          <div class="links"><a href="https://github.com/RenAlisin2/portafolio/tree/master/proyectos/06-cortadora-plasma-cnc" target="_blank" rel="noopener">Ver detalle →</a></div>
+        </article>
+
+        <article class="card reveal">
+          <span class="crop mini tl"></span><span class="crop mini br"></span>
+          <div class="card-img"><img src="assets/img/p/tomate.jpg" alt="Matriz de confusión del modelo de enfermedades del tomate" width="771" height="790" loading="lazy" decoding="async"></div>
+          <p class="meta">2025 · Deep learning · Agro</p>
+          <h3>Enfermedades en hojas de tomate</h3>
+          <p>Diagnóstico de 10 enfermedades y la hoja sana desde una foto, con una arquitectura liviana pensada para correr en un celular.</p>
+          <p class="kpi-inline"><strong>96.5 %</strong> de exactitud en 11 clases</p>
+          <div class="chip-row"><span class="chip">EfficientNet</span><span class="chip">TensorFlow</span></div>
+          <div class="links"><a href="https://github.com/RenAlisin2/portafolio/tree/master/proyectos/07-deteccion-enfermedades-tomate" target="_blank" rel="noopener">Ver detalle →</a></div>
+        </article>
+
+        <article class="card reveal">
+          <span class="crop mini tl"></span><span class="crop mini br"></span>
+          <div class="card-img"><img src="assets/img/TESIS.png" alt="Carro robótico semiautónomo para siembra de precisión de maíz" width="594" height="441" loading="lazy" decoding="async"></div>
+          <p class="meta">2026 · Tesis · En curso</p>
+          <h3>Carro robótico para siembra de maíz</h3>
+          <p>Carro semiautónomo con tracción diferencial y Raspberry Pi, con un modelo de IA local para estimar el valor nutricional del suelo y planificación de ruta (A*).</p>
+          <div class="chip-row"><span class="chip">Python</span><span class="chip">Modelado 3D</span></div>
         </article>
       </div>
     </div>
@@ -976,7 +1074,7 @@
 <footer class="site">
   <div class="wrap">
     <span>© 2026 Renzo Aliaga</span>
-    <span>Actualizado Agosto 2026</span>
+    <span>Actualizado diciembre 2026</span>
   </div>
 </footer>
 
